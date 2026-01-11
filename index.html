@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الرعاية الصحية لكبار السن - HMC Geriatric Virtual Care Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="floating-shape" style="width: 200px; height: 200px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-shape" style="width: 150px; height: 150px; top: 50%; left: 80%; animation-delay: 3s;"></div>
+        <div class="floating-shape" style="width: 100px; height: 100px; top: 70%; left: 20%; animation-delay: 6s;"></div>
+        <div class="floating-shape" style="width: 180px; height: 180px; top: 30%; left: 60%; animation-delay: 9s;"></div>
+    </div>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" onclick="switchLanguage('en')">English</button>
+        <button class="lang-btn" onclick="switchLanguage('ar')">العربية</button>
+    </div>
+
+    <!-- Fixed Social Media Bar (Side) -->
+    <div class="social-media-bar">
+        <a href="facebook-geriatrics-demo.html" target="_blank" class="social-btn facebook-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span class="social-tooltip" data-en="Ask on Facebook" data-ar="اسأل على فيسبوك">Ask on Facebook</span>
+        </a>
+        
+        <a href="twitter-geriatrics-demo.html" target="_blank" class="social-btn twitter-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+            </svg>
+            <span class="social-tooltip" data-en="Ask on Twitter" data-ar="اسأل على تويتر">Ask on Twitter</span>
+        </a>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 data-en="🏥 HMC Geriatric Virtual Care Portal" data-ar="🏥 بوابة الرعاية الافتراضية لكبار السن - مؤسسة حمد الطبية">🏥 HMC Geriatric Virtual Care Portal</h1>
+            <p data-en="Connect with Specialists Anytime, Anywhere" data-ar="تواصل مع الأخصائيين في أي وقت وأي مكان">Connect with Specialists Anytime, Anywhere</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Hero Section -->
+            <div class="hero-section" id="heroSection">
+                <h2 data-en="Welcome to Your Healthcare Gateway" data-ar="مرحباً بكم في بوابة الرعاية الصحية">Welcome to Your Healthcare Gateway</h2>
+                <p data-en="<strong>Finding it difficult to reach the hospital?</strong><br><br>
+                    Our dedicated virtual care portal connects you with expert geriatric specialists from the comfort of your home. 
+                    No more transportation worries, long waiting times, or scheduling conflicts. 
+                    Book appointments with our multidisciplinary geriatric team including geriatricians, psychologists, physiotherapists, 
+                    occupational therapists, dieticians, and more - all at your fingertips, anytime you need care." 
+                    data-ar="<strong>هل تجد صعوبة في الوصول إلى المستشفى؟</strong><br><br>
+                    بوابتنا المخصصة للرعاية الافتراضية تربطك بخبراء أطباء الشيخوخة من راحة منزلك.
+                    لا مزيد من القلق بشأن النقل أو أوقات الانتظار الطويلة أو تضارب المواعيد.
+                    احجز موعداً مع فريقنا الطبي المتعدد التخصصات بما في ذلك أطباء الشيخوخة، علماء النفس، أخصائيي العلاج الطبيعي،
+                    أخصائيي العلاج الوظيفي، أخصائيي التغذية والمزيد - كل ذلك في متناول يدك، في أي وقت تحتاج فيه للرعاية.">
+                    <strong>Finding it difficult to reach the hospital?</strong><br><br>
+                    Our dedicated virtual care portal connects you with expert geriatric specialists from the comfort of your home. 
+                    No more transportation worries, long waiting times, or scheduling conflicts. 
+                    Book appointments with our multidisciplinary geriatric team including geriatricians, psychologists, physiotherapists, 
+                    occupational therapists, dieticians, and more - all at your fingertips, anytime you need care.
+                </p>
+
+                <div class="features-highlight">
+                    <div class="feature-badge">
+                        <span>📹</span>
+                        <span data-en="Video Consultation" data-ar="استشارة بالفيديو">Video Consultation</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span>⏰</span>
+                        <span data-en="24/7 Booking" data-ar="حجز على مدار الساعة">24/7 Booking</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span>👨‍⚕️</span>
+                        <span data-en="Expert Doctors" data-ar="أطباء خبراء">Expert Doctors</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span>🏠</span>
+                        <span data-en="From Home" data-ar="من المنزل">From Home</span>
+                    </div>
+                </div>
+
+                <button class="main-cta-button" onclick="showSpecialistSelection()">
+                    <span data-en="📹 Meet the Geriatricians" data-ar="📹 قابل أطباء الشيخوخة">📹 Meet the Geriatricians</span>
+                </button>
+
+                <!-- Social Media Connect Section -->
+                <div class="social-connect-section">
+                    <h3 class="social-connect-title" data-en="💬 Connect on Social Media" data-ar="💬 تواصل عبر وسائل التواصل الاجتماعي">
+                        💬 Connect on Social Media
+                    </h3>
+                    <p class="social-connect-subtitle" data-en="Ask questions and get answers from our physicians on your favorite platform" data-ar="اطرح الأسئلة واحصل على إجابات من أطبائنا على منصتك المفضلة">
+                        Ask questions and get answers from our physicians on your favorite platform
+                    </p>
+                    
+                    <div class="social-buttons-grid">
+                        <a href="facebook-geriatrics-demo.html" target="_blank" class="social-card facebook">
+                            <div class="icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </div>
+                            <div class="social-card-content">
+                                <h4 data-en="Facebook Page" data-ar="صفحة فيسبوك">Facebook Page</h4>
+                                <p data-en="Join our community & ask questions" data-ar="انضم لمجتمعنا واطرح الأسئلة">Join our community & ask questions</p>
+                            </div>
+                        </a>
+                        
+                        <a href="twitter-geriatrics-demo.html" target="_blank" class="social-card twitter">
+                            <div class="icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                            </div>
+                            <div class="social-card-content">
+                                <h4 data-en="Twitter Profile" data-ar="حساب تويتر">Twitter Profile</h4>
+                                <p data-en="Tweet your health questions" data-ar="غرد بأسئلتك الصحية">Tweet your health questions</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <button class="main-cta-button secondary" onclick="showCommunityForum()">
+                    <span data-en="💬 Community & Ask Questions" data-ar="💬 المجتمع واطرح الأسئلة">💬 Community & Ask Questions</span>
+                </button>
+            </div>
+
+            <!-- Back Button -->
+            <button class="back-btn" id="backBtn" onclick="goBack()">
+                <span data-en="← Back" data-ar="→ رجوع">← Back</span>
+            </button>
+
+            <!-- Specialist Selection -->
+            <div class="specialist-selection" id="specialistSelection">
+                <h3 data-en="Who Would You Like to Meet?" data-ar="من تريد أن تقابل؟">Who Would You Like to Meet?</h3>
+                <p class="subtitle" data-en="Select the specialist you need to consult with" data-ar="اختر الأخصائي الذي تحتاج للاستشارة معه">
+                    Select the specialist you need to consult with
+                </p>
+
+                <div class="specialist-grid">
+                    <div class="specialist-card" onclick="selectSpecialist('geriatrician')">
+                        <div class="specialist-icon">👨‍⚕️</div>
+                        <h4 data-en="Geriatrician" data-ar="طبيب شيخوخة">Geriatrician</h4>
+                        <p data-en="Specialized in elderly care, chronic disease management, and healthy aging" 
+                           data-ar="متخصص في رعاية المسنين وإدارة الأمراض المزمنة والشيخوخة الصحية">
+                            Specialized in elderly care, chronic disease management, and healthy aging
+                        </p>
+                    </div>
+
+                    <div class="specialist-card" onclick="selectSpecialist('psychiatrist')">
+                        <div class="specialist-icon">🧠</div>
+                        <h4 data-en="Geriatric Psychiatrist" data-ar="طبيب نفسي لكبار السن">Geriatric Psychiatrist</h4>
+                        <p data-en="Mental health specialist for depression, anxiety, and behavioral issues in elderly" 
+                           data-ar="أخصائي الصحة النفسية للاكتئاب والقلق والمشاكل السلوكية لدى كبار السن">
+                            Mental health specialist for depression, anxiety, and behavioral issues in elderly
+                        </p>
+                    </div>
+
+                    <div class="specialist-card" onclick="selectSpecialist('memory')">
+                        <div class="specialist-icon">🧩</div>
+                        <h4 data-en="Memory Physician" data-ar="طبيب الذاكرة">Memory Physician</h4>
+                        <p data-en="Expert in dementia, Alzheimer's, and cognitive decline assessment" 
+                           data-ar="خبير في الخرف والزهايمر وتقييم التدهور المعرفي">
+                            Expert in dementia, Alzheimer's, and cognitive decline assessment
+                        </p>
+                    </div>
+
+                    <div class="specialist-card" onclick="selectSpecialist('gp')">
+                        <div class="specialist-icon">🩺</div>
+                        <h4 data-en="General Physician" data-ar="طبيب عام">General Physician</h4>
+                        <p data-en="Primary care doctor for general health concerns and consultations" 
+                           data-ar="طبيب الرعاية الأولية للمخاوف الصحية العامة والاستشارات">
+                            Primary care doctor for general health concerns and consultations
+                        </p>
+                    </div>
+
+                    <div class="specialist-card" onclick="selectSpecialist('dietician')">
+                        <div class="specialist-icon">🥗</div>
+                        <h4 data-en="Dietician" data-ar="أخصائي تغذية">Dietician</h4>
+                        <p data-en="Nutritionist for diabetes, heart health, and weight management plans" 
+                           data-ar="أخصائي التغذية لمرض السكري وصحة القلب وخطط إدارة الوزن">
+                            Nutritionist for diabetes, heart health, and weight management plans
+                        </p>
+                    </div>
+
+                    <div class="specialist-card" onclick="selectSpecialist('pt')">
+                        <div class="specialist-icon">🤸</div>
+                        <h4 data-en="Physiotherapist (PT)" data-ar="أخصائي علاج طبيعي">Physiotherapist (PT)</h4>
+                        <p data-en="Physical therapy for mobility, pain management, and fall prevention" 
+                           data-ar="العلاج الطبيعي للحركة وإدارة الألم والوقاية من السقوط">
+                            Physical therapy for mobility, pain management, and fall prevention
+                        </p>
+                    </div>
+
+                    <div class="specialist-card" onclick="selectSpecialist('ot')">
+                        <div class="specialist-icon">🏠</div>
+                        <h4 data-en="Occupational Therapist (OT)" data-ar="أخصائي علاج وظيفي">Occupational Therapist (OT)</h4>
+                        <p data-en="Help with daily activities, home safety, and independent living" 
+                           data-ar="المساعدة في الأنشطة اليومية والسلامة المنزلية والعيش المستقل">
+                            Help with daily activities, home safety, and independent living
+                        </p>
+                    </div>
+
+                    <div class="specialist-card" onclick="selectSpecialist('psychologist')">
+                        <div class="specialist-icon">💬</div>
+                        <h4 data-en="Psychologist" data-ar="عالم نفس">Psychologist</h4>
+                        <p data-en="Counseling for emotional well-being, grief, and life transitions" 
+                           data-ar="الإرشاد للرفاهية العاطفية والحزن وانتقالات الحياة">
+                            Counseling for emotional well-being, grief, and life transitions
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointment Type Selection -->
+            <div class="appointment-type" id="appointmentType">
+                <h3 data-en="Choose Your Consultation Type" data-ar="اختر نوع الاستشارة">Choose Your Consultation Type</h3>
+                
+                <div class="type-buttons">
+                    <div class="type-btn" onclick="selectAppointmentType('virtual')">
+                        <div class="icon">📹</div>
+                        <h4 data-en="Virtual Consultation" data-ar="استشارة افتراضية">Virtual Consultation</h4>
+                        <p data-en="Connect via video call from your home. Includes family members and instant prescriptions." 
+                           data-ar="اتصل عبر مكالمة فيديو من منزلك. يشمل أفراد العائلة والوصفات الطبية الفورية.">
+                            Connect via video call from your home. Includes family members and instant prescriptions.
+                        </p>
+                    </div>
+
+                    <div class="type-btn" onclick="selectAppointmentType('direct')">
+                        <div class="icon">🏥</div>
+                        <h4 data-en="In-Person Visit" data-ar="زيارة شخصية">In-Person Visit</h4>
+                        <p data-en="Schedule a physical appointment at the hospital. Book your preferred time slot." 
+                           data-ar="حدد موعداً فعلياً في المستشفى. احجز الوقت المفضل لديك.">
+                            Schedule a physical appointment at the hospital. Book your preferred time slot.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Doctors Section -->
+            <div class="doctors-section" id="doctorsSection">
+                <h3 id="doctorsSectionTitle" data-en="Available Specialists" data-ar="الأخصائيون المتاحون">Available Specialists</h3>
+                
+                <div id="doctorsList">
+                    <!-- Doctors will be loaded here dynamically -->
+                </div>
+            </div>
+
+            <!-- No Availability Section -->
+            <div class="no-availability" id="noAvailability">
+                <h3 data-en="⚠️ No Immediate Slots Available" data-ar="⚠️ لا توجد فترات متاحة فوراً">⚠️ No Immediate Slots Available</h3>
+                <p style="color: #666; font-size: 18px; margin-bottom: 35px;" 
+                   data-en="Don't worry! Leave us a message and our care coordinator will call you shortly to schedule an appointment at your convenience." 
+                   data-ar="لا تقلق! اترك لنا رسالة وسيتصل بك منسق الرعاية لدينا قريباً لتحديد موعد في الوقت المناسب لك.">
+                    Don't worry! Leave us a message and our care coordinator will call you shortly to schedule an appointment at your convenience.
+                </p>
+
+                <div class="message-form">
+                    <div class="form-group">
+                        <label data-en="Your Name *" data-ar="اسمك *">Your Name *</label>
+                        <input type="text" id="patientName" data-placeholder-en="Enter your full name" data-placeholder-ar="أدخل اسمك الكامل" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-en="Phone Number *" data-ar="رقم الهاتف *">Phone Number *</label>
+                        <input type="tel" id="patientPhone" placeholder="+974 XXXX XXXX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-en="Qatar ID" data-ar="البطاقة الشخصية القطرية">Qatar ID</label>
+                        <input type="text" id="patientQID" data-placeholder-en="Enter your QID" data-placeholder-ar="أدخل رقم البطاقة الشخصية" placeholder="Enter your QID">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-en="Preferred Time" data-ar="الوقت المفضل">Preferred Time</label>
+                        <input type="text" id="preferredTime" data-placeholder-en="Morning / Afternoon / Evening" data-placeholder-ar="صباحاً / بعد الظهر / مساءً" placeholder="Morning / Afternoon / Evening">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-en="Your Message *" data-ar="رسالتك *">Your Message *</label>
+                        <textarea id="patientMessage" data-placeholder-en="Briefly describe your health concern or reason for consultation..." data-placeholder-ar="صف بإيجاز مشكلتك الصحية أو سبب الاستشارة..." placeholder="Briefly describe your health concern or reason for consultation..." required></textarea>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 35px;">
+                        <button class="btn btn-secondary" onclick="goBack()">
+                            <span data-en="Cancel" data-ar="إلغاء">Cancel</span>
+                        </button>
+                        <button class="btn btn-primary" onclick="submitMessage()">
+                            <span data-en="📞 Submit Request" data-ar="📞 إرسال الطلب">📞 Submit Request</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Forum Section -->
+            <div class="community-section" id="communitySection">
+                <div class="community-header">
+                    <h3 data-en="Geriatric Health Community & Expert Answers" data-ar="مجتمع صحة كبار السن وإجابات الخبراء">Geriatric Health Community & Expert Answers</h3>
+                    <p data-en="Ask questions, get expert answers from our physicians, and connect with others navigating similar health journeys" 
+                       data-ar="اطرح الأسئلة، احصل على إجابات الخبراء من أطبائنا، وتواصل مع الآخرين الذين يمرون برحلات صحية مماثلة">
+                        Ask questions, get expert answers from our physicians, and connect with others navigating similar health journeys
+                    </p>
+                </div>
+
+                <div class="community-tabs">
+                    <button class="tab-btn active" onclick="showTab('all')" data-en="All Questions" data-ar="جميع الأسئلة">All Questions</button>
+                    <button class="tab-btn" onclick="showTab('answered')" data-en="Answered by Doctors" data-ar="أجاب عليها الأطباء">Answered by Doctors</button>
+                    <button class="tab-btn" onclick="showTab('popular')" data-en="Most Popular" data-ar="الأكثر شعبية">Most Popular</button>
+                    <button class="tab-btn" onclick="showTab('myquestions')" data-en="My Questions" data-ar="أسئلتي">My Questions</button>
+                </div>
+
+                <div class="community-content">
+                    <!-- Ask Question Section -->
+                    <div class="ask-question-section">
+                        <h4 data-en="❓ Have a Health Question?" data-ar="❓ لديك سؤال صحي؟">❓ Have a Health Question?</h4>
+                        <p style="color: #666; margin-bottom: 20px;" data-en="Our expert geriatric physicians will answer your questions within 24 hours" data-ar="سيجيب أطباء الشيخوخة الخبراء لدينا على أسئلتك خلال 24 ساعة">
+                            Our expert geriatric physicians will answer your questions within 24 hours
+                        </p>
+                        
+                        <div class="question-form">
+                            <select class="category-select" id="questionCategory">
+                                <option value="" data-en="Select Category..." data-ar="اختر الفئة...">Select Category...</option>
+                                <option value="general" data-en="General Health" data-ar="الصحة العامة">General Health</option>
+                                <option value="memory" data-en="Memory & Dementia" data-ar="الذاكرة والخرف">Memory & Dementia</option>
+                                <option value="mobility" data-en="Mobility & Falls" data-ar="الحركة والسقوط">Mobility & Falls</option>
+                                <option value="nutrition" data-en="Nutrition & Diet" data-ar="التغذية والنظام الغذائي">Nutrition & Diet</option>
+                                <option value="mental" data-en="Mental Health" data-ar="الصحة النفسية">Mental Health</option>
+                                <option value="medication" data-en="Medications" data-ar="الأدوية">Medications</option>
+                                <option value="chronic" data-en="Chronic Diseases" data-ar="الأمراض المزمنة">Chronic Diseases</option>
+                            </select>
+
+                            <div class="form-group">
+                                <input type="text" id="questionTitle" data-placeholder-en="What's your question? (e.g., How to prevent falls at home?)" data-placeholder-ar="ما هو سؤالك؟ (مثال: كيفية منع السقوط في المنزل؟)" placeholder="What's your question? (e.g., How to prevent falls at home?)">
+                            </div>
+
+                            <div class="form-group">
+                                <textarea id="questionDetails" data-placeholder-en="Provide more details about your question to help doctors give you the best answer..." data-placeholder-ar="قدم المزيد من التفاصيل حول سؤالك لمساعدة الأطباء على إعطائك أفضل إجابة..." placeholder="Provide more details about your question to help doctors give you the best answer..." style="min-height: 120px;"></textarea>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="submitQuestion()">
+                                <span data-en="📤 Post Question" data-ar="📤 نشر السؤال">📤 Post Question</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Questions List -->
+                    <div class="questions-list" id="questionsList">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h3 data-en="Appointment Booked Successfully!" data-ar="تم حجز الموعد بنجاح!">Appointment Booked Successfully!</h3>
+            <p id="confirmationMessage">
+                Your appointment has been confirmed. You will receive a confirmation SMS and email shortly with video call details.
+            </p>
+            <button class="btn btn-primary" onclick="closeModal()">
+                <span data-en="Done" data-ar="تم">Done</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Message Success Modal -->
+    <div class="modal" id="messageModal">
+        <div class="modal-content">
+            <div class="success-icon">📞</div>
+            <h3 data-en="Request Received!" data-ar="تم استلام الطلب!">Request Received!</h3>
+            <p data-en="Thank you for your message. Our care coordinator will contact you within the next 2 hours to schedule your appointment." 
+               data-ar="شكراً لرسالتك. سيتصل بك منسق الرعاية لدينا خلال الساعتين القادمتين لتحديد موعدك.">
+                Thank you for your message. Our care coordinator will contact you within the next 2 hours to schedule your appointment.
+            </p>
+            <button class="btn btn-primary" onclick="closeMessageModal()">
+                <span data-en="Done" data-ar="تم">Done</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Question Success Modal -->
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h3 data-en="Question Posted Successfully!" data-ar="تم نشر السؤال بنجاح!">Question Posted Successfully!</h3>
+            <p data-en="Your question has been posted to our community. Our expert physicians will review and answer it within 24 hours. You'll receive a notification when your answer is ready." 
+               data-ar="تم نشر سؤالك في مجتمعنا. سيقوم أطباؤنا الخبراء بمراجعته والإجابة عليه خلال 24 ساعة. ستتلقى إشعاراً عندما تكون إجابتك جاهزة.">
+                Your question has been posted to our community. Our expert physicians will review and answer it within 24 hours. You'll receive a notification when your answer is ready.
+            </p>
+            <button class="btn btn-primary" onclick="closeQuestionModal()">
+                <span data-en="Done" data-ar="تم">Done</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" onclick="toggleChatbot()">💬</button>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h4>
+                    <span>🤖</span>
+                    <span data-en="Health Assistant" data-ar="مساعد الصحة">Health Assistant</span>
+                </h4>
+                <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="chat-message bot">
+                    <div class="message-bubble">
+                        <span data-en="Hello! 👋 I'm your virtual health assistant. How can I help you today?" 
+                              data-ar="مرحباً! 👋 أنا مساعدك الصحي الافتراضي. كيف يمكنني مساعدتك اليوم؟">
+                            Hello! 👋 I'm your virtual health assistant. How can I help you today?
+                        </span>
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" onclick="sendQuickMessage('book')">
+                                <span data-en="Book Appointment" data-ar="حجز موعد">Book Appointment</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="sendQuickMessage('specialists')">
+                                <span data-en="View Specialists" data-ar="عرض الأخصائيين">View Specialists</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="sendQuickMessage('community')">
+                                <span data-en="Ask Community" data-ar="اسأل المجتمع">Ask Community</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="sendQuickMessage('emergency')">
+                                <span data-en="Emergency Info" data-ar="معلومات الطوارئ">Emergency Info</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" data-placeholder-en="Type your message..." data-placeholder-ar="اكتب رسالتك..." placeholder="Type your message..." onkeypress="handleChatKeypress(event)">
+                <button onclick="sendChatMessage()">
+                    <span data-en="Send" data-ar="إرسال">Send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

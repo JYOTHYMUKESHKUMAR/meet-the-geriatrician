@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Geriatricians - Facebook Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            color: #050505;
+            min-height: 100vh;
+        }
+
+        /* Facebook Header */
+        .fb-header {
+            background: white;
+            border-bottom: 1px solid #dadde1;
+            padding: 10px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .fb-header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .fb-logo {
+            font-size: 32px;
+            color: #1877F2;
+            font-weight: bold;
+        }
+
+        .fb-search {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .fb-search input {
+            width: 100%;
+            padding: 10px 16px;
+            background: #f0f2f5;
+            border: none;
+            border-radius: 50px;
+            color: #050505;
+            font-size: 15px;
+        }
+
+        .fb-search input::placeholder {
+            color: #65676b;
+        }
+
+        /* Page Container */
+        .page-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        /* Cover Photo */
+        .cover-photo {
+            background: linear-gradient(135deg, #1a5f3f 0%, #2E7D32 50%, #4CAF50 100%);
+            height: 350px;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cover-photo h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: -60px;
+            position: relative;
+            border: 1px solid #dadde1;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .profile-details {
+            flex: 1;
+            padding-bottom: 10px;
+        }
+
+        .profile-details h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: #050505;
+        }
+
+        .profile-stats {
+            color: #65676b;
+            font-size: 15px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid #dadde1;
+        }
+
+        .btn {
+            padding: 9px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #1877F2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #166fe5;
+        }
+
+        .btn-secondary {
+            background: #e4e6eb;
+            color: #050505;
+        }
+
+        .btn-secondary:hover {
+            background: #d8dadf;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            background: white;
+            border-radius: 8px;
+            padding: 0 16px;
+            margin-top: 16px;
+            border: 1px solid #dadde1;
+            display: flex;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            padding: 16px 20px;
+            background: none;
+            border: none;
+            color: #65676b;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #1877F2;
+            border-bottom-color: #1877F2;
+        }
+
+        .tab-btn:hover {
+            background: #f0f2f5;
+        }
+
+        /* Content Area */
+        .content-area {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        /* Post Create */
+        .post-create {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid #dadde1;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .post-create-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ACC1 0%, #00838F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .post-input {
+            flex: 1;
+            padding: 12px 16px;
+            background: #f0f2f5;
+            border: none;
+            border-radius: 50px;
+            color: #65676b;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .post-input:hover {
+            background: #e4e6eb;
+        }
+
+        /* Post Card */
+        .post-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid #dadde1;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .post-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .post-author-info h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #050505;
+        }
+
+        .verified-badge {
+            color: #1877F2;
+            font-size: 16px;
+        }
+
+        .post-meta {
+            font-size: 13px;
+            color: #65676b;
+        }
+
+        .post-category {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #2E7D32;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .post-content {
+            margin: 12px 0;
+        }
+
+        .post-question {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            color: #050505;
+        }
+
+        .post-description {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #050505;
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-top: 1px solid #dadde1;
+            border-bottom: 1px solid #dadde1;
+            margin: 12px 0;
+            font-size: 13px;
+            color: #65676b;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            gap: 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            background: none;
+            border: none;
+            color: #65676b;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #f0f2f5;
+        }
+
+        .action-btn.liked {
+            color: #1877F2;
+        }
+
+        /* Doctor Answer */
+        .doctor-answer {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 8px;
+        }
+
+        .doctor-answer-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .doctor-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .doctor-info h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #050505;
+        }
+
+        .doctor-specialty {
+            font-size: 13px;
+            color: #2E7D32;
+            font-weight: 600;
+        }
+
+        .doctor-answer-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #050505;
+        }
+
+        /* Post Question Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #dadde1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            color: #050505;
+        }
+
+        .modal-close {
+            background: #f0f2f5;
+            border: none;
+            color: #050505;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #e4e6eb;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #050505;
+        }
+
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 1px solid #dadde1;
+            border-radius: 6px;
+            color: #050505;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1877F2;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #dadde1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cover-photo {
+                height: 200px;
+            }
+
+            .cover-photo h1 {
+                font-size: 32px;
+            }
+
+            .profile-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+                font-size: 60px;
+            }
+
+            .profile-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Facebook Header -->
+    <div class="fb-header">
+        <div class="fb-header-content">
+            <div class="fb-logo">f</div>
+            <div class="fb-search">
+                <input type="text" placeholder="Search Facebook">
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Cover Photo -->
+        <div class="cover-photo">
+            <h1>🏥 Meet the Geriatricians</h1>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-info">
+                <div class="profile-pic">👨‍⚕️</div>
+                <div class="profile-details">
+                    <h2>HMC Geriatric Care</h2>
+                    <div class="profile-stats">
+                        <span>15.2K followers</span> · 
+                        <span>Healthcare Service</span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-primary">
+                    <span>👍 Like Page</span>
+                </button>
+                <button class="btn btn-secondary">
+                    <span>💬 Message</span>
+                </button>
+                <button class="btn btn-secondary">
+                    <span>📧 Follow</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active">Posts</button>
+            <button class="tab-btn">About</button>
+            <button class="tab-btn">Photos</button>
+            <button class="tab-btn">Videos</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Post Create Box -->
+            <div class="post-create" onclick="openQuestionModal()">
+                <div class="post-create-header">
+                    <div class="user-avatar">P</div>
+                    <input type="text" class="post-input" placeholder="Ask a health question to our geriatric physicians..." readonly>
+                </div>
+            </div>
+
+            <!-- Posts Feed -->
+            <div id="postsFeed">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Question Modal -->
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ask a Question</h3>
+                <button class="modal-close" onclick="closeQuestionModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="questionForm">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="questionCategory" required>
+                            <option value="">Select a category...</option>
+                            <option value="General Health">General Health</option>
+                            <option value="Memory & Dementia">Memory & Dementia</option>
+                            <option value="Mobility & Falls">Mobility & Falls</option>
+                            <option value="Nutrition">Nutrition & Diet</option>
+                            <option value="Mental Health">Mental Health</option>
+                            <option value="Medications">Medications</option>
+                            <option value="Chronic Diseases">Chronic Diseases</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Question</label>
+                        <input type="text" id="questionTitle" placeholder="What would you like to ask?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Details</label>
+                        <textarea id="questionDetails" placeholder="Provide more details to help our physicians give you the best answer..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeQuestionModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitQuestion()">Post Question</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample posts data
+        const posts = [
+            {
+                id: 1,
+                author: "Sarah Ahmed",
+                authorAvatar: "S",
+                time: "2 hours ago",
+                category: "Mobility & Falls",
+                question: "How can I prevent falls at home for my elderly mother?",
+                description: "My mother is 78 years old and has had two falls in the past month. I'm very worried about her safety. What modifications can I make to our home to prevent future falls?",
+                likes: 124,
+                comments: 18,
+                shares: 12,
+                answered: true,
+                doctorAnswer: {
+                    doctor: "Dr. Shafi",
+                    avatar: "DS",
+                    specialty: "Geriatrician, HMC",
+                    answer: "Falls are a serious concern for elderly individuals. Here are key home modifications I recommend:\n\n1. Remove all loose rugs and secure carpets\n2. Install grab bars in bathrooms, especially near the toilet and in the shower\n3. Ensure adequate lighting in all areas, especially hallways and stairs\n4. Keep frequently used items at waist level to avoid reaching or bending\n5. Remove clutter and ensure clear pathways\n6. Consider installing a medical alert system\n7. Make sure your mother wears non-slip footwear\n\nAdditionally, I'd recommend scheduling a physiotherapy assessment to work on balance and strength exercises. You can book an appointment through our virtual care portal."
+                }
+            },
+            {
+                id: 2,
+                author: "Mohammed Al-Kuwari",
+                authorAvatar: "M",
+                time: "5 hours ago",
+                category: "Memory & Dementia",
+                question: "When should I be concerned about my father's memory loss?",
+                description: "My father is 72 and has been forgetting small things lately - where he put his keys, what he ate for lunch. Is this normal aging or should I be worried about dementia?",
+                likes: 89,
+                comments: 24,
+                shares: 8,
+                answered: true,
+                doctorAnswer: {
+                    doctor: "Dr. Mani",
+                    avatar: "DM",
+                    specialty: "Memory Physician, HMC",
+                    answer: "This is an excellent question. It's important to distinguish between normal age-related forgetfulness and early signs of dementia.\n\nNormal aging memory changes:\n• Occasionally forgetting where items are placed\n• Forgetting names but remembering them later\n• Taking longer to learn new information\n\nWarning signs to watch for:\n• Forgetting recent conversations entirely\n• Getting lost in familiar places\n• Difficulty managing finances or medications\n• Changes in personality or judgment\n\nI recommend scheduling a cognitive assessment to establish a baseline. Early detection is crucial if there are any concerns. Contact us through the portal to book an evaluation."
+                }
+            },
+            {
+                id: 3,
+                author: "Fatima Hassan",
+                authorAvatar: "F",
+                time: "1 day ago",
+                category: "Nutrition",
+                question: "Best diet for elderly diabetic patient?",
+                description: "I'm caring for my 80-year-old grandmother who has Type 2 diabetes. She has a poor appetite. What foods should I focus on to manage her blood sugar while ensuring she gets proper nutrition?",
+                likes: 156,
+                comments: 31,
+                shares: 45,
+                answered: true,
+                doctorAnswer: {
+                    doctor: "Dietician Nawas",
+                    avatar: "DN",
+                    specialty: "Clinical Dietician, HMC",
+                    answer: "Managing diabetes in elderly patients requires a balanced approach focusing on both blood sugar control and adequate nutrition.\n\nKey Dietary Principles:\n1. Small, frequent meals (5-6 times daily)\n2. Complex carbohydrates: whole grains, oats, brown rice\n3. Lean proteins: fish, chicken, eggs, legumes\n4. Healthy fats: olive oil, nuts, avocado in moderation\n5. Plenty of vegetables and limited fruits\n\nFoods to Emphasize:\n• Omega-3 rich fish 2-3 times weekly\n• Greek yogurt for protein\n• Leafy greens and colorful vegetables\n• Whole grain bread and cereals\n\nI'd be happy to create a personalized meal plan. Please book a dietitian consultation through our portal."
+                }
+            },
+            {
+                id: 4,
+                author: "Ahmed Ibrahim",
+                authorAvatar: "A",
+                time: "2 days ago",
+                category: "Mental Health",
+                question: "Dealing with loneliness after spouse passed away",
+                description: "I'm 75 years old and lost my wife of 50 years six months ago. I feel so alone and don't enjoy activities I used to love. Is this normal grief or depression?",
+                likes: 203,
+                comments: 47,
+                shares: 22,
+                answered: true,
+                doctorAnswer: {
+                    doctor: "Dr. Shafi",
+                    avatar: "DS",
+                    specialty: "Geriatric Psychiatrist, HMC",
+                    answer: "I'm deeply sorry for your loss. What you're experiencing is very important to address.\n\nGrief vs Depression - Key distinctions:\n\nNormal Grief:\n• Comes in waves, triggered by reminders\n• Sadness mixed with positive memories\n• Ability to enjoy some activities\n• Gradual improvement over time\n\nDepression Warning Signs:\n• Persistent sadness without relief\n• Loss of pleasure in all activities\n• Changes in sleep and appetite\n• Feelings of worthlessness\n• Difficulty functioning daily\n\nWhat Can Help:\n1. Join a grief support group\n2. Maintain daily routines\n3. Stay physically active\n4. Accept help from family and friends\n5. Consider professional counseling\n\nGiven it's been six months, I strongly recommend a mental health evaluation. Depression is highly treatable in older adults. We offer both individual counseling and support groups. Would you like to arrange a consultation?"
+                }
+            },
+            {
+                id: 5,
+                author: "Maryam Al-Thani",
+                authorAvatar: "M",
+                time: "3 days ago",
+                category: "Medications",
+                question: "Managing multiple medications - timing questions",
+                description: "I take 8 different medications daily for various conditions. Sometimes I get confused about when to take what. Can someone help me organize my medication schedule?",
+                likes: 98,
+                comments: 15,
+                shares: 34,
+                answered: false
+            }
+        ];
+
+        // Load posts on page load
+        window.addEventListener('load', () => {
+            loadPosts();
+        });
+
+        function loadPosts() {
+            const feed = document.getElementById('postsFeed');
+            feed.innerHTML = posts.map(post => createPostHTML(post)).join('');
+        }
+
+        function createPostHTML(post) {
+            return `
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-avatar">${post.authorAvatar}</div>
+                        <div class="post-author-info">
+                            <h3>
+                                ${post.author}
+                                <span class="post-category">${post.category}</span>
+                            </h3>
+                            <div class="post-meta">${post.time}</div>
+                        </div>
+                    </div>
+
+                    <div class="post-content">
+                        <div class="post-question">${post.question}</div>
+                        <div class="post-description">${post.description}</div>
+                    </div>
+
+                    ${post.answered ? `
+                        <div class="doctor-answer">
+                            <div class="doctor-answer-header">
+                                <div class="doctor-avatar">${post.doctorAnswer.avatar}</div>
+                                <div class="doctor-info">
+                                    <h4>
+                                        ${post.doctorAnswer.doctor}
+                                        <span class="verified-badge">✓</span>
+                                    </h4>
+                                    <div class="doctor-specialty">${post.doctorAnswer.specialty}</div>
+                                </div>
+                            </div>
+                            <div class="doctor-answer-content">
+                                ${post.doctorAnswer.answer.replace(/\n/g, '<br>')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="post-stats">
+                        <div>${post.likes} people found this helpful</div>
+                        <div>${post.comments} comments · ${post.shares} shares</div>
+                    </div>
+
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="likePost(${post.id})">
+                            <span>👍</span>
+                            <span>Like</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>💬</span>
+                            <span>Comment</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>🔗</span>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openQuestionModal() {
+            document.getElementById('questionModal').style.display = 'flex';
+        }
+
+        function closeQuestionModal() {
+            document.getElementById('questionModal').style.display = 'none';
+            document.getElementById('questionForm').reset();
+        }
+
+        function submitQuestion() {
+            const category = document.getElementById('questionCategory').value;
+            const title = document.getElementById('questionTitle').value;
+            const details = document.getElementById('questionDetails').value;
+
+            if (!category || !title || !details) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Create new post
+            const newPost = {
+                id: posts.length + 1,
+                author: "You",
+                authorAvatar: "Y",
+                time: "Just now",
+                category: category,
+                question: title,
+                description: details,
+                likes: 0,
+                comments: 0,
+                shares: 0,
+                answered: false
+            };
+
+            posts.unshift(newPost);
+            loadPosts();
+            closeQuestionModal();
+
+            alert('Your question has been posted! Our physicians will respond within 24 hours.');
+        }
+
+        function likePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.likes++;
+                loadPosts();
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('questionModal');
+            if (event.target === modal) {
+                closeQuestionModal();
+            }
+        }
+    </script>
+</body>
+</html>

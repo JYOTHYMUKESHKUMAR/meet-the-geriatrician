@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Geriatricians (@MeetGeriatrics) / X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #fff;
+            color: #0f1419;
+            min-height: 100vh;
+        }
+
+        /* Twitter Header */
+        .twitter-header {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #eff3f4;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            height: 53px;
+        }
+
+        .header-title {
+            flex: 1;
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f1419;
+        }
+
+        .header-title p {
+            font-size: 13px;
+            color: #536471;
+        }
+
+        /* Profile Section */
+        .profile-container {
+            max-width: 600px;
+            margin: 0 auto;
+            border-left: 1px solid #eff3f4;
+            border-right: 1px solid #eff3f4;
+        }
+
+        .profile-header {
+            position: relative;
+        }
+
+        .cover-photo {
+            background: linear-gradient(135deg, #1a5f3f 0%, #2E7D32 50%, #4CAF50 100%);
+            height: 200px;
+            width: 100%;
+        }
+
+        .profile-info-section {
+            padding: 12px 16px 0;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 133.5px;
+            height: 133.5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            border: 4px solid #fff;
+            margin-top: -67px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 12px;
+        }
+
+        .profile-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 9999px;
+            border: 1px solid #cfd9de;
+            background: #fff;
+            color: #0f1419;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #f7f9f9;
+        }
+
+        .btn-primary {
+            background: #1d9bf0;
+            border-color: #1d9bf0;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #1a8cd8;
+        }
+
+        .profile-names h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #0f1419;
+        }
+
+        .verified-badge {
+            color: #1d9bf0;
+            font-size: 18px;
+        }
+
+        .profile-handle {
+            font-size: 15px;
+            color: #536471;
+            margin-bottom: 12px;
+        }
+
+        .profile-bio {
+            font-size: 15px;
+            line-height: 20px;
+            margin-bottom: 12px;
+            color: #0f1419;
+        }
+
+        .profile-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 15px;
+            color: #536471;
+            margin-bottom: 12px;
+        }
+
+        .profile-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 20px;
+            padding: 12px 0;
+            font-size: 15px;
+        }
+
+        .stat strong {
+            color: #0f1419;
+            font-weight: 700;
+        }
+
+        .stat span {
+            color: #536471;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid #eff3f4;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px;
+            background: none;
+            border: none;
+            color: #536471;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #0f1419;
+            font-weight: 700;
+            border-bottom-color: #1d9bf0;
+        }
+
+        .tab-btn:hover {
+            background: #f7f9f9;
+        }
+
+        /* Tweet Composer */
+        .tweet-composer {
+            border-bottom: 1px solid #eff3f4;
+            padding: 12px 16px;
+        }
+
+        .composer-content {
+            display: flex;
+            gap: 12px;
+        }
+
+        .composer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ACC1 0%, #00838F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .composer-input-area {
+            flex: 1;
+        }
+
+        .composer-input {
+            width: 100%;
+            background: none;
+            border: none;
+            color: #0f1419;
+            font-size: 20px;
+            padding: 12px 0;
+            outline: none;
+            resize: none;
+        }
+
+        .composer-input::placeholder {
+            color: #536471;
+        }
+
+        .composer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #eff3f4;
+        }
+
+        .composer-icons {
+            display: flex;
+            gap: 4px;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: none;
+            border: none;
+            color: #1d9bf0;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background: rgba(29, 155, 240, 0.1);
+        }
+
+        /* Tweet Card */
+        .tweet {
+            border-bottom: 1px solid #eff3f4;
+            padding: 12px 16px;
+            transition: background 0.2s;
+        }
+
+        .tweet:hover {
+            background: #f7f9f9;
+        }
+
+        .tweet-content {
+            display: flex;
+            gap: 12px;
+        }
+
+        .tweet-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ACC1 0%, #00838F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tweet-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tweet-header {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+
+        .tweet-author {
+            font-weight: 700;
+            font-size: 15px;
+            color: #0f1419;
+        }
+
+        .tweet-handle,
+        .tweet-time {
+            color: #536471;
+            font-size: 15px;
+        }
+
+        .tweet-category {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #2E7D32;
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        .tweet-text {
+            font-size: 15px;
+            line-height: 20px;
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #0f1419;
+        }
+
+        .tweet-question {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* Doctor Reply */
+        .doctor-reply {
+            margin-top: 12px;
+            padding: 12px;
+            background: #e8f5e9;
+            border-left: 3px solid #4CAF50;
+            border-radius: 4px;
+        }
+
+        .reply-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .reply-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .reply-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #0f1419;
+        }
+
+        .reply-specialty {
+            font-size: 13px;
+            color: #2E7D32;
+            font-weight: 600;
+        }
+
+        .reply-text {
+            font-size: 14px;
+            line-height: 18px;
+            margin-top: 8px;
+            color: #0f1419;
+        }
+
+        /* Tweet Actions */
+        .tweet-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            max-width: 425px;
+        }
+
+        .tweet-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: none;
+            border: none;
+            color: #536471;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .tweet-action:hover {
+            color: #1d9bf0;
+            background: rgba(29, 155, 240, 0.1);
+        }
+
+        .tweet-action.liked {
+            color: #f91880;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 5vh;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid #eff3f4;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            border-bottom: 1px solid #eff3f4;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: none;
+            border: none;
+            color: #0f1419;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #f7f9f9;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f1419;
+        }
+
+        .modal-body {
+            padding: 16px;
+        }
+
+        .modal-composer {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-input-area {
+            flex: 1;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #536471;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .form-select,
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #cfd9de;
+            border-radius: 4px;
+            color: #0f1419;
+            padding: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 16px;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-select:focus,
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #1d9bf0;
+            box-shadow: 0 0 0 1px #1d9bf0;
+        }
+
+        .modal-footer {
+            padding: 12px 16px;
+            border-top: 1px solid #eff3f4;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cover-photo {
+                height: 133px;
+            }
+
+            .profile-avatar {
+                width: 89px;
+                height: 89px;
+                margin-top: -45px;
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Twitter Header -->
+    <div class="twitter-header">
+        <div class="header-content">
+            <div class="header-title">
+                <h1>Meet the Geriatricians</h1>
+                <p id="tweetCount">142 posts</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="cover-photo"></div>
+
+            <div class="profile-info-section">
+                <div class="profile-avatar">👨‍⚕️</div>
+
+                <div class="profile-actions">
+                    <button class="btn">Following</button>
+                    <button class="btn">Message</button>
+                </div>
+
+                <div class="profile-names">
+                    <h2>
+                        Meet the Geriatricians
+                        <span class="verified-badge">✓</span>
+                    </h2>
+                </div>
+                <div class="profile-handle">@MeetGeriatrics</div>
+
+                <div class="profile-bio">
+                    Your trusted platform to connect with expert geriatric physicians 👨‍⚕️ | Ask health questions & get professional answers | Virtual care for elderly patients in Qatar 🇶🇦 | #GeriatricCare #HealthyAging #ElderCare
+                </div>
+
+                <div class="profile-meta">
+                    <div class="profile-meta-item">
+                        <span>📍</span>
+                        <span>Doha, Qatar</span>
+                    </div>
+                    <div class="profile-meta-item">
+                        <span>🔗</span>
+                        <a href="#" style="color: #1d9bf0; text-decoration: none;">meetgeriatrics.qa</a>
+                    </div>
+                    <div class="profile-meta-item">
+                        <span>📅</span>
+                        <span>Joined March 2020</span>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <strong>2,847</strong> <span>Following</span>
+                    </div>
+                    <div class="stat">
+                        <strong>18.2K</strong> <span>Followers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active">Posts</button>
+            <button class="tab-btn">Replies</button>
+            <button class="tab-btn">Media</button>
+            <button class="tab-btn">Likes</button>
+        </div>
+
+        <!-- Tweet Composer -->
+        <div class="tweet-composer">
+            <div class="composer-content">
+                <div class="composer-avatar">P</div>
+                <div class="composer-input-area">
+                    <textarea class="composer-input" placeholder="Ask a health question..." readonly onclick="openTweetModal()"></textarea>
+                </div>
+            </div>
+            <div class="composer-actions">
+                <div class="composer-icons">
+                    <button class="icon-btn">📷</button>
+                    <button class="icon-btn">📊</button>
+                    <button class="icon-btn">😊</button>
+                    <button class="icon-btn">📍</button>
+                </div>
+                <button class="btn btn-primary" onclick="openTweetModal()">Post</button>
+            </div>
+        </div>
+
+        <!-- Tweets Feed -->
+        <div id="tweetsFeed">
+            <!-- Tweets will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Tweet Modal -->
+    <div class="modal" id="tweetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeTweetModal()">×</button>
+                <div class="modal-title">Ask a Question</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-composer">
+                    <div class="composer-avatar">P</div>
+                    <div class="modal-input-area">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="tweetCategory">
+                            <option value="">Select category...</option>
+                            <option value="General Health">General Health</option>
+                            <option value="Memory & Dementia">Memory & Dementia</option>
+                            <option value="Mobility & Falls">Mobility & Falls</option>
+                            <option value="Nutrition">Nutrition</option>
+                            <option value="Mental Health">Mental Health</option>
+                            <option value="Medications">Medications</option>
+                            <option value="Chronic Diseases">Chronic Diseases</option>
+                        </select>
+
+                        <label class="form-label">Your Question</label>
+                        <input type="text" class="form-input" id="tweetQuestion" placeholder="What's your question?">
+
+                        <label class="form-label">Details (optional)</label>
+                        <textarea class="form-textarea" id="tweetDetails" placeholder="Add more context..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="submitTweet()">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample tweets data
+        const tweets = [
+            {
+                id: 1,
+                author: "Sarah Ahmed",
+                handle: "@SarahA_QA",
+                avatar: "S",
+                time: "2h",
+                category: "Mobility & Falls",
+                question: "How can I prevent falls at home for my elderly mother?",
+                text: "My mother is 78 and has had two falls in the past month. Very worried about her safety. What home modifications are recommended?",
+                replies: 12,
+                retweets: 8,
+                likes: 45,
+                views: 892,
+                answered: true,
+                doctorReply: {
+                    doctor: "Dr. Shafi",
+                    avatar: "DS",
+                    specialty: "Geriatrician, HMC",
+                    text: "Falls are serious. Key modifications:\n1. Remove loose rugs\n2. Install grab bars in bathroom\n3. Improve lighting\n4. Keep items at waist level\n5. Remove clutter\n6. Non-slip footwear\n\nAlso recommend physiotherapy for balance exercises. DM to book assessment."
+                }
+            },
+            {
+                id: 2,
+                author: "Mohammed Al-Kuwari",
+                handle: "@MAlKuwari",
+                avatar: "M",
+                time: "5h",
+                category: "Memory",
+                question: "When should I worry about my father's memory loss?",
+                text: "Dad is 72, forgetting small things like keys, what he ate. Normal aging or dementia concern?",
+                replies: 18,
+                retweets: 15,
+                likes: 67,
+                views: 1243,
+                answered: true,
+                doctorReply: {
+                    doctor: "Dr. Mani",
+                    avatar: "DM",
+                    specialty: "Memory Physician, HMC",
+                    text: "Important to distinguish:\n\nNormal: Occasional forgetfulness, slower learning\n\nConcerns: Forgetting conversations, getting lost, finance issues, personality changes\n\nRecommend cognitive assessment for baseline. Early detection crucial. Contact us to book evaluation."
+                }
+            },
+            {
+                id: 3,
+                author: "Fatima Hassan",
+                handle: "@FatimaH_Doha",
+                avatar: "F",
+                time: "1d",
+                category: "Nutrition",
+                question: "Best diet for elderly diabetic patient?",
+                text: "Caring for 80yo grandmother with Type 2 diabetes. Poor appetite. Need nutrition advice for blood sugar control.",
+                replies: 24,
+                retweets: 34,
+                likes: 123,
+                views: 2156,
+                answered: true,
+                doctorReply: {
+                    doctor: "Dietician Nawas",
+                    avatar: "DN",
+                    specialty: "Clinical Dietician, HMC",
+                    text: "Key tips:\n• Small frequent meals (5-6/day)\n• Complex carbs: whole grains, oats\n• Lean proteins: fish, eggs, legumes\n• Healthy fats in moderation\n• Leafy greens & vegetables\n• Limit sugary foods\n\nHappy to create personalized meal plan. Book dietitian consultation via our portal."
+                }
+            },
+            {
+                id: 4,
+                author: "Ahmed Ibrahim",
+                handle: "@AhmedIbrahim",
+                avatar: "A",
+                time: "2d",
+                category: "Mental Health",
+                question: "Coping with loneliness after loss",
+                text: "75yo, lost wife of 50 years 6 months ago. Feel alone, don't enjoy anything anymore. Normal grief or depression?",
+                replies: 31,
+                retweets: 19,
+                likes: 187,
+                views: 3421,
+                answered: true,
+                doctorReply: {
+                    doctor: "Dr. Shafi",
+                    avatar: "DS",
+                    specialty: "Geriatric Psychiatrist, HMC",
+                    text: "Deeply sorry for your loss. \n\nGrief: waves of sadness, some joy possible, gradual improvement\nDepression: persistent sadness, no pleasure, functioning issues\n\nAfter 6 months with significant changes, recommend mental health eval. Depression highly treatable. We offer counseling & support groups. DM to arrange consultation."
+                }
+            },
+            {
+                id: 5,
+                author: "Maryam Al-Thani",
+                handle: "@MaryamAT",
+                avatar: "M",
+                time: "3d",
+                category: "Medications",
+                question: "Managing 8 daily medications - help with timing?",
+                text: "Take 8 different meds daily for various conditions. Getting confused about timing. Need organizational help.",
+                replies: 11,
+                retweets: 22,
+                likes: 76,
+                views: 1567,
+                answered: false
+            }
+        ];
+
+        // Load tweets on page load
+        window.addEventListener('load', () => {
+            loadTweets();
+            updateTweetCount();
+        });
+
+        function loadTweets() {
+            const feed = document.getElementById('tweetsFeed');
+            feed.innerHTML = tweets.map(tweet => createTweetHTML(tweet)).join('');
+        }
+
+        function createTweetHTML(tweet) {
+            return `
+                <div class="tweet">
+                    <div class="tweet-content">
+                        <div class="tweet-avatar">${tweet.avatar}</div>
+                        <div class="tweet-body">
+                            <div class="tweet-header">
+                                <span class="tweet-author">${tweet.author}</span>
+                                <span class="tweet-handle">${tweet.handle}</span>
+                                <span class="tweet-time">· ${tweet.time}</span>
+                                <span class="tweet-category">${tweet.category}</span>
+                            </div>
+                            <div class="tweet-text">
+                                <div class="tweet-question">${tweet.question}</div>
+                                ${tweet.text}
+                            </div>
+
+                            ${tweet.answered ? `
+                                <div class="doctor-reply">
+                                    <div class="reply-header">
+                                        <div class="reply-avatar">${tweet.doctorReply.avatar}</div>
+                                        <div class="reply-info">
+                                            <h4>
+                                                ${tweet.doctorReply.doctor}
+                                                <span class="verified-badge">✓</span>
+                                            </h4>
+                                            <div class="reply-specialty">${tweet.doctorReply.specialty}</div>
+                                        </div>
+                                    </div>
+                                    <div class="reply-text">${tweet.doctorReply.text}</div>
+                                </div>
+                            ` : ''}
+
+                            <div class="tweet-actions">
+                                <button class="tweet-action">
+                                    <span>💬</span>
+                                    <span>${tweet.replies}</span>
+                                </button>
+                                <button class="tweet-action">
+                                    <span>🔄</span>
+                                    <span>${tweet.retweets}</span>
+                                </button>
+                                <button class="tweet-action" onclick="likeTweet(${tweet.id})">
+                                    <span>❤️</span>
+                                    <span>${tweet.likes}</span>
+                                </button>
+                                <button class="tweet-action">
+                                    <span>📊</span>
+                                    <span>${tweet.views}</span>
+                                </button>
+                                <button class="tweet-action">
+                                    <span>🔖</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openTweetModal() {
+            document.getElementById('tweetModal').style.display = 'flex';
+        }
+
+        function closeTweetModal() {
+            document.getElementById('tweetModal').style.display = 'none';
+            // Clear form
+            document.getElementById('tweetCategory').value = '';
+            document.getElementById('tweetQuestion').value = '';
+            document.getElementById('tweetDetails').value = '';
+        }
+
+        function submitTweet() {
+            const category = document.getElementById('tweetCategory').value;
+            const question = document.getElementById('tweetQuestion').value;
+            const details = document.getElementById('tweetDetails').value;
+
+            if (!category || !question) {
+                alert('Please select a category and enter your question');
+                return;
+            }
+
+            // Create new tweet
+            const newTweet = {
+                id: tweets.length + 1,
+                author: "You",
+                handle: "@YourHandle",
+                avatar: "Y",
+                time: "now",
+                category: category,
+                question: question,
+                text: details || "",
+                replies: 0,
+                retweets: 0,
+                likes: 0,
+                views: 0,
+                answered: false
+            };
+
+            tweets.unshift(newTweet);
+            loadTweets();
+            updateTweetCount();
+            closeTweetModal();
+
+            alert('Your question has been posted! Our physicians will respond soon.');
+        }
+
+        function likeTweet(tweetId) {
+            const tweet = tweets.find(t => t.id === tweetId);
+            if (tweet) {
+                tweet.likes++;
+                loadTweets();
+            }
+        }
+
+        function updateTweetCount() {
+            document.getElementById('tweetCount').textContent = `${tweets.length} posts`;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('tweetModal');
+            if (event.target === modal) {
+                closeTweetModal();
+            }
+        }
+    </script>
+</body>
+</html>
