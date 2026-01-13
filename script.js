@@ -194,7 +194,7 @@ const communityQuestions = [
 // Specialist data
 const specialists = {
     geriatrician: {
-        title: { en: 'Geriatricians', ar: 'أطباء الشيخوخة' },
+        title: { en: 'Geriatric Physicians', ar: 'أطباء الشيخوخة' },
         doctors: [
             {
                 name: { en: 'Dr. Shafi', ar: 'د. شافي' },
@@ -219,53 +219,22 @@ const specialists = {
             }
         ]
     },
-    psychiatrist: {
-        title: { en: 'Geriatric Psychiatrists', ar: 'أطباء نفسيين لكبار السن' },
+    speech: {
+        title: { en: 'Speech Therapists', ar: 'أخصائيو علاج النطق' },
         doctors: [
             {
-                name: { en: 'Dr. Fatima', ar: 'د. فاطمة' },
-                specialty: { en: 'Geriatric Psychiatry', ar: 'الطب النفسي للمسنين' },
+                name: { en: 'Ms. Linda', ar: 'أ. ليندا' },
+                specialty: { en: 'Speech & Language Therapy', ar: 'علاج النطق واللغة' },
                 experience: { en: '10 years experience', ar: '10 سنوات خبرة' },
                 available: true,
-                slots: ['09:30 AM', '11:00 AM', '02:30 PM']
+                slots: ['09:00 AM', '10:30 AM', '01:00 PM', '02:30 PM']
             },
             {
-                name: { en: 'Dr. David', ar: 'د. ديفيد' },
-                specialty: { en: 'Geriatric Mental Health', ar: 'الصحة النفسية للمسنين' },
-                experience: { en: '18 years experience', ar: '18 سنة خبرة' },
+                name: { en: 'Mr. Ahmed', ar: 'أ. أحمد' },
+                specialty: { en: 'Swallowing & Communication Disorders', ar: 'اضطرابات البلع والتواصل' },
+                experience: { en: '8 years experience', ar: '8 سنوات خبرة' },
                 available: true,
-                slots: ['10:00 AM', '01:00 PM', '03:30 PM']
-            }
-        ]
-    },
-    memory: {
-        title: { en: 'Memory Physicians', ar: 'أطباء الذاكرة' },
-        doctors: [
-            {
-                name: { en: 'Dr. Mani', ar: 'د. ماني' },
-                specialty: { en: 'Memory Disorders & Dementia', ar: 'اضطرابات الذاكرة والخرف' },
-                experience: { en: '14 years experience', ar: '14 سنة خبرة' },
-                available: true,
-                slots: ['09:00 AM', '11:00 AM', '03:00 PM']
-            }
-        ]
-    },
-    gp: {
-        title: { en: 'General Physicians', ar: 'أطباء عامون' },
-        doctors: [
-            {
-                name: { en: 'Dr. Omar', ar: 'د. عمر' },
-                specialty: { en: 'General Medicine', ar: 'الطب العام' },
-                experience: { en: '16 years experience', ar: '16 سنة خبرة' },
-                available: true,
-                slots: ['09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '03:00 PM', '04:00 PM']
-            },
-            {
-                name: { en: 'Dr. Maria', ar: 'د. ماريا' },
-                specialty: { en: 'Family Medicine', ar: 'طب الأسرة' },
-                experience: { en: '11 years experience', ar: '11 سنة خبرة' },
-                available: true,
-                slots: ['10:30 AM', '01:00 PM', '03:30 PM']
+                slots: ['10:00 AM', '01:30 PM', '03:00 PM']
             }
         ]
     },
