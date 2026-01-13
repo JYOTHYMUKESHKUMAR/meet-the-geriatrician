@@ -219,22 +219,98 @@ const specialists = {
             }
         ]
     },
+    psychiatrist: {
+        title: { en: 'Geriatric Psychiatrists', ar: 'أطباء نفسيين لكبار السن' },
+        doctors: [
+            {
+                name: { en: 'Dr. Nadia', ar: 'د. نادية' },
+                specialty: { en: 'Geriatric Psychiatry', ar: 'الطب النفسي للمسنين' },
+                experience: { en: '10 years experience', ar: '10 سنوات خبرة' },
+                available: true,
+                slots: ['09:30 AM', '11:00 AM', '02:30 PM']
+            },
+            {
+                name: { en: 'Dr. David', ar: 'د. ديفيد' },
+                specialty: { en: 'Geriatric Mental Health', ar: 'الصحة النفسية للمسنين' },
+                experience: { en: '18 years experience', ar: '18 سنة خبرة' },
+                available: true,
+                slots: ['10:00 AM', '01:00 PM', '03:30 PM']
+            }
+        ]
+    },
+    memory: {
+        title: { en: 'Memory Specialists', ar: 'أخصائيو الذاكرة' },
+        doctors: [
+            {
+                name: { en: 'Dr. Mani', ar: 'د. ماني' },
+                specialty: { en: 'Memory Disorders & Dementia', ar: 'اضطرابات الذاكرة والخرف' },
+                experience: { en: '14 years experience', ar: '14 سنة خبرة' },
+                available: true,
+                slots: ['09:00 AM', '11:00 AM', '03:00 PM']
+            },
+            {
+                name: { en: 'Dr. Lisa', ar: 'د. ليزا' },
+                specialty: { en: 'Cognitive Health', ar: 'الصحة المعرفية' },
+                experience: { en: '12 years experience', ar: '12 سنة خبرة' },
+                available: true,
+                slots: ['10:30 AM', '02:00 PM', '04:00 PM']
+            }
+        ]
+    },
+    nurse: {
+        title: { en: 'Geriatric Nurses', ar: 'ممرضات الشيخوخة' },
+        doctors: [
+            {
+                name: { en: 'Nurse Aisha', ar: 'ممرضة عائشة' },
+                specialty: { en: 'Geriatric Nursing Care', ar: 'رعاية تمريض الشيخوخة' },
+                experience: { en: '16 years experience', ar: '16 سنة خبرة' },
+                available: true,
+                slots: ['08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '03:00 PM']
+            },
+            {
+                name: { en: 'Nurse James', ar: 'ممرض جيمس' },
+                specialty: { en: 'Medication Management', ar: 'إدارة الأدوية' },
+                experience: { en: '13 years experience', ar: '13 سنة خبرة' },
+                available: true,
+                slots: ['09:30 AM', '10:30 AM', '01:30 PM', '03:30 PM']
+            }
+        ]
+    },
+    case: {
+        title: { en: 'Case Managers', ar: 'مدراء الحالة' },
+        doctors: [
+            {
+                name: { en: 'Ms. Huda', ar: 'أ. هدى' },
+                specialty: { en: 'Care Coordination', ar: 'تنسيق الرعاية' },
+                experience: { en: '11 years experience', ar: '11 سنة خبرة' },
+                available: true,
+                slots: ['08:30 AM', '09:30 AM', '10:30 AM', '01:00 PM', '02:00 PM', '03:00 PM']
+            },
+            {
+                name: { en: 'Mr. Thomas', ar: 'أ. توماس' },
+                specialty: { en: 'Patient Advocacy', ar: 'الدفاع عن المرضى' },
+                experience: { en: '9 years experience', ar: '9 سنوات خبرة' },
+                available: true,
+                slots: ['09:00 AM', '11:00 AM', '02:30 PM', '04:00 PM']
+            }
+        ]
+    },
     speech: {
         title: { en: 'Speech Therapists', ar: 'أخصائيو علاج النطق' },
         doctors: [
             {
-                name: { en: 'Ms. Linda', ar: 'أ. ليندا' },
-                specialty: { en: 'Speech & Language Therapy', ar: 'علاج النطق واللغة' },
-                experience: { en: '10 years experience', ar: '10 سنوات خبرة' },
+                name: { en: 'Ms. Layla', ar: 'أ. ليلى' },
+                specialty: { en: 'Speech & Swallowing Therapy', ar: 'علاج النطق والبلع' },
+                experience: { en: '11 years experience', ar: '11 سنة خبرة' },
                 available: true,
-                slots: ['09:00 AM', '10:30 AM', '01:00 PM', '02:30 PM']
+                slots: ['09:00 AM', '11:00 AM', '02:00 PM', '03:30 PM']
             },
             {
-                name: { en: 'Mr. Ahmed', ar: 'أ. أحمد' },
-                specialty: { en: 'Swallowing & Communication Disorders', ar: 'اضطرابات البلع والتواصل' },
+                name: { en: 'Mr. Khalid', ar: 'أ. خالد' },
+                specialty: { en: 'Communication Disorders', ar: 'اضطرابات التواصل' },
                 experience: { en: '8 years experience', ar: '8 سنوات خبرة' },
                 available: true,
-                slots: ['10:00 AM', '01:30 PM', '03:00 PM']
+                slots: ['10:00 AM', '01:00 PM', '04:00 PM']
             }
         ]
     },
